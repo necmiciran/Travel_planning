@@ -970,7 +970,7 @@ function rvRow(it){
 /* ---------- KEŞFET ---------- */
 function rKesfet(){
   const arch=S.items.filter(x=>archInfo(x));
-  const F=[["all","Tümü"],["new","👀 Oy vermediklerim"],["both","🩵 İkimiz"],["xmas","🎄 Noel"],["taste","🍴 Mutlaka ye"],["mine","👤 Benim bulduklarım"],["arch","🗄 Arşiv ("+arch.length+")"]];
+  const F=[["all","Tümü"],["new","👀 Oy vermediklerim"],["both","🩵 İkimiz"],["xmas","🎄 Noel"],["taste","🍴 Mutlaka ye"],["mine","👤 Benim bulduklarım"],["claude","✨ Claude önerileri"],["arch","🗄 Arşiv ("+arch.length+")"]];
   let h=`<div class="search">⌕<input id="kq" placeholder="Ara: caz, pizza, Tribeca…" value="${esc(kQuery)}"></div><div class="chips">${F.map(([k,n])=>`<button class="chip ${kFilter===k?"on":""}" data-kf="${k}">${n}</button>`).join("")}</div>`;
   const q=kQuery.trim().toLocaleLowerCase("tr");
   const pass=it=>{
@@ -983,6 +983,7 @@ function rKesfet(){
     if(kFilter==="taste")return !!it.taste;
     if(kFilter==="xmas")return !!it.xmas;
     if(kFilter==="mine")return it.by===ME;
+    if(kFilter==="claude")return it.by==="claude"&&!S.booked[it.id];
     return true;
   };
   const used=new Set();let any=false;
